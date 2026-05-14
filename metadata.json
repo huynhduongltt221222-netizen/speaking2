@@ -1,0 +1,12 @@
+{
+  "name": "Speaking Buddy EN23",
+  "description": "Ứng dụng luyện thi nói tiếng Anh theo chuẩn đề thi Speaking 2-EN23 với sự hỗ trợ của AI Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI-powered feedback",
+    "Bilingual support",
+    "Timer tracking"
+  ]
+}
