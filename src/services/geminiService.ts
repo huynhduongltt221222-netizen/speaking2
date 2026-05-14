@@ -1,9 +1,14 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+const API_KEY = process.env.GEMINI_API_KEY || import.meta.env.VITE_GEMINI_API_KEY || '';
+const genAI = new GoogleGenerativeAI(API_KEY);
 
 export async function getSpeakingSuggestion(task: 'intro' | 'task1' | 'task2' | 'task3', prompt: string, options?: string[]) {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+  if (!API_KEY) {
+    return "Lỗi: Không tìm thấy GEMINI_API_KEY. Vui lòng kiểm tra lại cấu hình biến môi trường (Environment Variables) trên Vercel.";
+  }
+
+  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
   const taskPrompts: Record<string, string> = {
     intro: `Provide a complete, professional sample for a self-introduction based on this script: ${prompt}. Fill in placeholders with realistic student info.`,
@@ -28,6 +33,9 @@ export async function getSpeakingSuggestion(task: 'intro' | 'task1' | 'task2' | 
     return response.text();
   } catch (error) {
     console.error("Gemini Error:", error);
-    return "Lỗi khi lấy gợi ý. Vui lòng thử lại sau.";
+    if (error instanceof Error) {
+      return `Lỗi AI: ${error.message}. Vui lòng kiểm tra lại API Key hoặc kết nối mạng.`;
+    }
+    return "Lỗi không xác định khi lấy gợi ý.";
   }
 }

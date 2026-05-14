@@ -12,8 +12,8 @@ Tài liệu này hướng dẫn bạn cách đưa ứng dụng **Speaking Buddy 
 3. **Cấu hình Biến môi trường (CỰC KỲ QUAN TRỌNG):**
    - Trong giao diện cấu hình, mở mục **Environment Variables**.
    - Thêm một biến mới: 
-     - **Key**: `GEMINI_API_KEY`
-     - **Value**: (Dán mã API Key của bạn lấy từ Google AI Studio).
+     - **Key**: `VITE_GEMINI_API_KEY` (Nên dùng tiền tố VITE_ để Vite nhận diện tốt nhất)
+     - **Value**: (Dán mã API Key của bạn).
 4. Nhấn **Deploy**.
 
 ## Bước 3: Cập nhật ứng dụng
