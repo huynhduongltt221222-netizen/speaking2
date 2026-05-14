@@ -1,14 +1,14 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const API_KEY = process.env.GEMINI_API_KEY || import.meta.env.VITE_GEMINI_API_KEY || '';
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 const genAI = new GoogleGenerativeAI(API_KEY);
 
 export async function getSpeakingSuggestion(task: 'intro' | 'task1' | 'task2' | 'task3', prompt: string, options?: string[]) {
   if (!API_KEY) {
-    return "Lỗi: Không tìm thấy GEMINI_API_KEY. Vui lòng kiểm tra lại cấu hình biến môi trường (Environment Variables) trên Vercel.";
+    return "Lỗi: Không tìm thấy VITE_GEMINI_API_KEY. Vui lòng kiểm tra lại tab Environment Variables trên Vercel và đảm bảo đã nhấn Redeploy.";
   }
 
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const taskPrompts: Record<string, string> = {
     intro: `Provide a complete, professional sample for a self-introduction based on this script: ${prompt}. Fill in placeholders with realistic student info.`,
